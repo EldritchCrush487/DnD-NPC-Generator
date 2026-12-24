@@ -131,6 +131,8 @@ descriptors = {
 
 
 def generate_npc(species):
+    if species not in species_list:
+        species = random.choice(species_list)
     species = species.lower()
     first_name_list_choice = random.randint(1, 10)
     if first_name_list_choice <= 9:
@@ -157,22 +159,15 @@ def generate_npc(species):
     height = random.choice(descriptors["height"])
     job = random.choice(descriptors["job"])
     species = species.title()
-    print(f"\n{species}: \n{full_name}\n")
-    print(f"Age: \n{age}\n")
-    print(f"Voice: \n{pitch}, {volume}, {speed}, {mannerism}\n")
-    print(f"Build: \n{build}\n")
-    print(f"Height: \n{height}\n")
-    print(f"Hair: \n{hair}\n")
-    print(f"Quirk: \n{quirk}\n")
-    print(f"Job: \n{job}\n")
+    print(f"\n{species}: {full_name}")
+    print(f"  Age: {age}")
+    print(f"  Voice: {pitch}, {volume}, {speed}, {mannerism}")
+    print(f"  Build: {build}")
+    print(f"  Height: {height}")
+    print(f"  Hair: {hair}")
+    print(f"  Quirk: {quirk}")
+    print(f"  Job: {job}")
     npc_list.append(f"\033[1m\033[36m{species}\033[0m: {full_name}")
-
-def check_species(species):
-    if species in species_list:
-        generate_npc(species)
-    else:
-        species = random.choice(species_list)
-        generate_npc(species)
 
 def main():
     greeting = "\033[1m\033[36mHow many NPCs do you want? \033[0m"
@@ -192,7 +187,7 @@ def main():
         print("")
         for i in range(num_npcs):
             species = input("\n\033[1m\033[36mWhat species do you want? \033[0m").strip().title()
-            check_species(species)
+            generate_npc(species)
         print("\n\n\033[1m\033[32mFinal List:\033[0m")
         print(*npc_list, sep = "\n\n")
         while True:
